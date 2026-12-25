@@ -1,0 +1,44 @@
+name: 'Website Security Auditor'
+description: 'Audit security headers, cookies, TLS and redirects. Fail CI if the score drops.'
+author: 'MH Jubayer'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  url:
+    description: 'URL to audit (e.g. https://example.com)'
+    required: true
+  min-score:
+    description: 'Fail the job if the score (0-100) is below this'
+    required: false
+    default: '70'
+  format:
+    description: 'Report format: text, json or markdown'
+    required: false
+    default: 'markdown'
+  allow-private:
+    description: 'Allow localhost/private targets (for auditing a local dev server in CI)'
+    required: false
+    default: 'false'
+outputs:
+  score:
+    description: 'Security score 0-100'
+    value: ${{ steps.audit.outputs.score }}
+  grade:
+    description: 'Letter grade A-F'
+    value: ${{ steps.audit.outputs.grade }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Run Website Security Auditor
+      id: audit
+      shell: bash
+      run: |
+        ARGS="${{ inputs.url }} --format ${{ inputs.format }} --min-score ${{ inputs.min-score }}"
+        if [ "${{ inputs.allow-private }}" = "true" ]; then ARGS="$ARGS --allow-private"; fi
+        node "${{ github.action_path }}/bin/website-security-auditor.js" $ARGS | tee audit-report.txt
+        if [ "${{ inputs.format }}" = "markdown" ]; then cat audit-report.txt >> "$GITHUB_STEP_SUMMARY"; fi

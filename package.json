@@ -1,0 +1,34 @@
+{
+  "author": "MD Mahmudul Hasan Jubayer (MH Jubayer)",
+  "bin": {
+    "website-security-auditor": "bin/website-security-auditor.js"
+  },
+  "description": "Audit a website's security headers, cookie flags, TLS and redirects \u2014 CLI + GitHub Action with score, plain-English findings and fix snippets.",
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://github.com/mhjubayerofficial/website-security-auditor#readme",
+  "keywords": [
+    "security",
+    "headers",
+    "csp",
+    "hsts",
+    "audit",
+    "github-action",
+    "ci",
+    "tls",
+    "cookies"
+  ],
+  "license": "MIT",
+  "main": "src/audit.js",
+  "name": "website-security-auditor",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mhjubayerofficial/website-security-auditor"
+  },
+  "scripts": {
+    "start": "node bin/website-security-auditor.js",
+    "test": "node --test test/audit.test.js"
+  },
+  "version": "1.0.0"
+}

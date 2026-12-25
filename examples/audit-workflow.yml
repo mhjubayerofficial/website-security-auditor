@@ -1,0 +1,21 @@
+# Copy into .github/workflows/security-audit.yml in your own repo.
+# Runs after every deploy to main and fails if your score drops below 80.
+name: Website Security Audit
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1' # every Monday 06:00 UTC — catches expired certs/config drift
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Audit production site
+        id: audit
+        uses: mhjubayerofficial/website-security-auditor@v1
+        with:
+          url: https://example.com
+          min-score: '80'
+          format: markdown
+      - name: Show score
+        run: echo "Score ${{ steps.audit.outputs.score }} (grade ${{ steps.audit.outputs.grade }})"

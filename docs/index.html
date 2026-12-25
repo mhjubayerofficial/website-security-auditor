@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Security Auditor — CLI + GitHub Action</title>
+<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111}code,pre{background:#0d1117;color:#e6edf3;border-radius:8px}code{padding:2px 6px}pre{padding:16px;overflow:auto}.score{font-size:2rem;font-weight:800}.f{color:#b91c1c}a{color:#0969da}</style></head>
+<body>
+<h1>🛡️ Website Security Auditor</h1>
+<p>Audit security headers, cookie flags, TLS and redirects. Get a 0–100 score,
+plain-English findings, and copy-paste fixes for nginx, Apache and Express.
+Zero dependencies, Node 18+.</p>
+<pre>npx website-security-auditor example.com --min-score 80</pre>
+<h2>Sample report (example.com)</h2>
+<p class="score">27/100 · Grade <span class="f">F</span></p>
+<ul>
+<li>✓ HTTPS enabled</li>
+<li>✗ No HSTS header — first HTTP visit can be intercepted</li>
+<li>✗ No Content-Security-Policy — injected scripts are not blocked</li>
+<li>✗ Missing X-Content-Type-Options, clickjacking, referrer and permissions policies</li>
+</ul>
+<p>Every finding in the real report includes the exact fix line for your server.</p>
+<h2>Run it in CI</h2>
+<pre>- uses: mhjubayerofficial/website-security-auditor@v1
+  with:
+    url: https://example.com
+    min-score: '80'</pre>
+<p><a href="https://github.com/mhjubayerofficial/website-security-auditor">Source, docs and issues on GitHub</a> · MIT © MH Jubayer</p>
+<p><small>This page is static documentation with a sample report; the auditor itself runs locally/CI (browsers cannot fetch arbitrary sites' headers due to CORS).</small></p>
+</body></html>
